@@ -1,0 +1,416 @@
+@font-face {
+  font-family: Anton;
+  src: url(../assets/anton.ttf);
+  font-display: swap;
+}
+:root {
+  --sun: #ffce41;
+  --coal: #0c0e11;
+}
+html body .lpj-campaign-bar {
+  background: #181a1c;
+  color: #eee;
+}
+html body header.topbar {
+  background: var(--coal) !important;
+  border-bottom: 1px solid #ffffff20 !important;
+}
+html body header .brand-name,
+html body header .nav-right :is(button, a, i),
+header .brand-name small {
+  color: white !important;
+}
+html body header .brand-name small {
+  color: var(--sun) !important;
+}
+@media (min-width: 1100px) {
+  #lpjPrimaryNav > a,
+  #lpjPrimaryNav summary {
+    color: white;
+    font-size: 13px;
+  }
+  #lpjPrimaryNav > a:hover,
+  #lpjPrimaryNav summary:hover,
+  #lpjPrimaryNav details[open] summary {
+    color: var(--sun);
+    background: none;
+  }
+}
+html body #hero .lpj-hero-campaign {
+  background: var(--coal);
+  grid-template-columns: 41% 59%;
+  min-height: 0;
+  padding: 3vw 4.5%;
+  align-items: center;
+}
+html body #hero .lpj-hero-photo {
+  filter: grayscale(0.8);
+  opacity: 0.68;
+}
+#hero .lpj-hero-campaign:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #090b0e 3%, #090b0ee8 26%, transparent 80%),
+    linear-gradient(#0a0c1055, transparent 35%, #090b0efc 100%);
+}
+.pitch-copy {
+  color: white;
+  position: relative;
+  text-align: left;
+}
+.overline,
+html body .lpj-section-kicker {
+  font:
+    800 11px Inter,
+    sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.overline {
+  color: var(--sun);
+}
+.overline:before,
+.lpj-section-kicker:before {
+  content: "";
+  width: 32px;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--sun) 0 7px,
+    transparent 7px 11px
+  );
+  transform: skew(-26deg);
+}
+html body #hero #lpjHeroTitle {
+  font:
+    400 clamp(60px, 7.5vw, 135px)/1 Anton,
+    sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 22px 0;
+  color: #faf9f5;
+  white-space: nowrap;
+}
+#lpjHeroTitle span {
+  color: var(--sun) !important;
+}
+.pitch-copy p {
+  margin: 0;
+  color: #ddd;
+  line-height: 1.6;
+  font-size: clamp(14px, 1.1vw, 19px);
+}
+#heroCatalogBtn {
+  background: var(--sun);
+  padding: 17px 23px;
+  border: none;
+  border-radius: 5px;
+  color: #111;
+  font:
+    750 14px Inter,
+    sans-serif;
+  cursor: pointer;
+  margin-top: 26px;
+  transition: transform 0.25s;
+}
+#heroCatalogBtn i {
+  margin-left: 24px;
+}
+#heroCatalogBtn:hover {
+  transform: translateY(-3px);
+  background: #ffdb70;
+}
+.flow {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  padding: 12px 0;
+}
+.flow:not(#showcase) {
+  background: radial-gradient(ellipse at top, #364252, #0c0f13 85%);
+  margin: 16px 0;
+  border-radius: 10px;
+}
+.flow button {
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.rail {
+  position: relative;
+  perspective: 1150px;
+  height: clamp(200px, 23vw, 340px);
+  touch-action: pan-y;
+}
+#showcase .rail {
+  height: clamp(300px, 27vw, 520px);
+}
+.rail button {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 45%;
+  height: 100%;
+  transition:
+    transform 0.72s cubic-bezier(0.22, 0.72, 0.18, 1),
+    opacity 0.6s;
+  opacity: 0;
+  transform: translateX(-115%) scale(0.55);
+}
+.rail [data-pos="2"] {
+  transform: translateX(115%) scale(0.55);
+}
+.rail [data-pos="0"] {
+  z-index: 2;
+  opacity: 1;
+  transform: none;
+}
+.rail [data-pos="-1"],
+.rail [data-pos="1"] {
+  opacity: 0.82;
+  transform: translateX(-72%) rotateY(28deg) scale(0.75);
+}
+.rail [data-pos="1"] {
+  transform: translateX(72%) rotateY(-28deg) scale(0.75);
+}
+.rail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 15px #0008);
+  transition: scale 0.3s;
+}
+.rail button:hover img {
+  scale: 1.035;
+}
+.deck,
+.meter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 19px;
+  position: relative;
+}
+.deck button:not(.caption) {
+  height: 42px;
+  width: 42px;
+  border-radius: 50%;
+  border: 1px solid #ffffff66;
+  font-size: 22px;
+}
+.deck button:not(.caption):hover {
+  background: white;
+  color: black;
+}
+.caption {
+  min-width: 150px;
+  max-width: 55%;
+}
+.caption b {
+  display: block;
+  text-transform: uppercase;
+  font:
+    500 17px Oswald,
+    sans-serif;
+  letter-spacing: 1px;
+}
+.caption span {
+  display: block;
+  margin-top: 3px;
+  font:
+    700 14px Inter,
+    sans-serif;
+  color: var(--sun);
+}
+.meter {
+  gap: 12px;
+  color: #ddd;
+  font:
+    600 11px Inter,
+    sans-serif;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+.meter button {
+  height: 30px;
+  width: 30px;
+  font-weight: bold;
+}
+html body .lpj-featured-section {
+  padding: 36px 4.5%;
+  background: #f8f8f6;
+}
+html body #lpjFeaturedTitle {
+  font:
+    400 clamp(32px, 3vw, 58px) Anton,
+    sans-serif;
+  text-transform: uppercase;
+  margin-top: 6px;
+  color: #111;
+}
+#heroFeaturedGrid article {
+  border-radius: 9px;
+  overflow: hidden;
+}
+#heroFeaturedGrid .lpj-featured-image-wrap {
+  border-radius: 9px;
+  background: #ececea;
+}
+#heroFeaturedGrid img,
+.product-card img {
+  transition: transform 0.45s;
+}
+#heroFeaturedGrid article:hover img,
+.product-card:hover .card-img {
+  transform: scale(1.055);
+}
+:focus-visible {
+  outline: 3px solid #e79c00 !important;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  html body #hero .lpj-hero-campaign {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 0 8px;
+    align-items: center;
+  }
+  .pitch-copy {
+    text-align: center;
+  }
+  .overline {
+    justify-content: center;
+    font-size: 10px;
+  }
+  html body #hero #lpjHeroTitle {
+    font-size: 12vw;
+    margin: 14px 0;
+  }
+  #lpjHeroTitle br {
+    display: none;
+  }
+  #lpjHeroTitle br + * {
+    margin: 0;
+  }
+  .pitch-copy p {
+    font-size: 13px;
+  }
+  #heroCatalogBtn {
+    padding: 13px 18px;
+    margin: 14px 0;
+  }
+  #showcase {
+    width: 100%;
+  }
+  #showcase .rail {
+    height: min(60vw, 340px);
+  }
+  .rail button {
+    width: 44%;
+  }
+  .deck {
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .caption {
+    min-width: 124px;
+  }
+  .caption b {
+    font-size: 15px;
+  }
+  html body .lpj-featured-section {
+    padding: 24px 4%;
+  }
+  html body .lpj-section-kicker {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html body #catalog-section {
+  scroll-margin-top: calc(var(--lpj-header-bottom, 80px) + 96px);
+}
+#catalog-page .lpj-catalog-heading {
+  padding-top: 32px;
+}
+#catalog-page .lpj-catalog-heading h2 {
+  font:
+    400 clamp(28px, 3vw, 48px) Anton,
+    sans-serif;
+}
+html body #products .product-card {
+  border-radius: 9px;
+  overflow: hidden;
+}
+.flow:not(#showcase) .rail button {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.flow:not(#showcase) .rail img {
+  border-radius: 12px;
+  width: auto;
+  max-width: 100%;
+}
+.flow[hidden],
+.flow button[hidden] {
+  display: none !important;
+}
+#toggleFilters {
+  display: none;
+}
+@media (max-width: 900px) {
+  #catalog-section .sidebar-header > span,
+  #catalog-section
+    .sidebar:has(#toggleFilters[aria-expanded="false"])
+    .filter-group {
+    display: none !important;
+  }
+  #catalog-section .sidebar-header {
+    margin: 0;
+  }
+  html body #toggleFilters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font:
+      700 14px Inter,
+      sans-serif;
+    text-decoration: none;
+    background: #111;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+  }
+  #catalog-section #leagueChips {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 14px;
+    margin: 0;
+  }
+  #leagueChips button {
+    flex: none;
+  }
+  #catalog-section > div {
+    min-width: 0;
+  }
+}
