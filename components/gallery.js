@@ -1,4 +1,4 @@
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const AUTOPLAY_MS = 2000;
 export function gallery(root) {
   root.className = "flow";
   root.setAttribute("role", "region");
@@ -9,25 +9,24 @@ export function gallery(root) {
   let items = [],
     index = 0,
     visible = false,
-    paused = null,
+    paused = false,
     timer,
     start,
     dragged = false;
   const at = (i) => items[((i % items.length) + items.length) % items.length];
   function schedule() {
     clearTimeout(timer);
-    const stop = paused ?? motion.matches;
-    toggle.textContent = stop ? "▶" : "II";
-    toggle.setAttribute("aria-label", stop ? "Reproducir" : "Pausar");
+    toggle.textContent = paused ? "▶" : "II";
+    toggle.setAttribute("aria-label", paused ? "Reproducir" : "Pausar");
     if (
       visible &&
       !document.hidden &&
-      !stop &&
+      !paused &&
       items.length > 1 &&
       !rail.matches(":has(:focus-visible)") &&
       !start
     )
-      timer = setTimeout(() => move(1), 3000);
+      timer = setTimeout(() => move(1), AUTOPLAY_MS);
   }
   function move(step) {
     if (!items.length) return;
@@ -73,7 +72,7 @@ export function gallery(root) {
   prev.onclick = () => move(-1);
   next.onclick = () => move(1);
   toggle.onclick = () => {
-    paused = !(paused ?? motion.matches);
+    paused = !paused;
     schedule();
   };
   root.onkeydown = (e) => {
@@ -106,10 +105,6 @@ export function gallery(root) {
   rail.onfocusin = schedule;
   rail.onfocusout = () => setTimeout(schedule, 10);
   document.addEventListener("visibilitychange", schedule);
-  motion.addEventListener("change", () => {
-    if (motion.matches && paused === false) paused = null;
-    schedule();
-  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
