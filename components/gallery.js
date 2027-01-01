@@ -9,27 +9,25 @@ export function gallery(root) {
   let items = [],
     index = 0,
     visible = false,
-    paused = false,
+    paused = null,
     timer,
     start,
     dragged = false;
   const at = (i) => items[((i % items.length) + items.length) % items.length];
   function schedule() {
     clearTimeout(timer);
-    const stop = paused || motion.matches;
+    const stop = paused ?? motion.matches;
     toggle.textContent = stop ? "▶" : "II";
     toggle.setAttribute("aria-label", stop ? "Reproducir" : "Pausar");
-    toggle.disabled = motion.matches;
     if (
       visible &&
       !document.hidden &&
       !stop &&
       items.length > 1 &&
-      !root.matches(":focus-visible, :has(:focus-visible)") &&
-      !(matchMedia("(hover:hover)").matches && root.matches(":hover")) &&
+      !rail.matches(":has(:focus-visible)") &&
       !start
     )
-      timer = setTimeout(() => move(1), 5800);
+      timer = setTimeout(() => move(1), 3000);
   }
   function move(step) {
     if (!items.length) return;
@@ -43,6 +41,8 @@ export function gallery(root) {
       const item = at(index + pos);
       if (!tile) {
         tile = document.createElement("button");
+        tile.style.transition =
+          "transform 900ms cubic-bezier(.22,.68,.2,1), opacity 700ms ease";
         const img = new Image();
         img.alt = item.label;
         img.draggable = false;
@@ -73,8 +73,7 @@ export function gallery(root) {
   prev.onclick = () => move(-1);
   next.onclick = () => move(1);
   toggle.onclick = () => {
-    paused = !paused;
-    if (!paused) toggle.blur();
+    paused = !(paused ?? motion.matches);
     schedule();
   };
   root.onkeydown = (e) => {
@@ -104,10 +103,13 @@ export function gallery(root) {
     start = null;
     schedule();
   };
-  root.onpointerenter = root.onfocusin = () => clearTimeout(timer);
-  root.onpointerleave = root.onfocusout = () => setTimeout(schedule, 10);
+  rail.onfocusin = schedule;
+  rail.onfocusout = () => setTimeout(schedule, 10);
   document.addEventListener("visibilitychange", schedule);
-  motion.addEventListener("change", schedule);
+  motion.addEventListener("change", () => {
+    if (motion.matches && paused === false) paused = null;
+    schedule();
+  });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
